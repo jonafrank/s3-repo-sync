@@ -1,0 +1,16 @@
+#!/bin/bash
+source .env
+
+if [ -n "$1" ]; then
+  FOLDER="$1"
+else
+  FOLDER=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "detached-$(git rev-parse --short HEAD)"
+fi 
+
+echo "Syncing current directory ($(pwd)) with remote folder '$FOLDER' in S3 bucket..."
+AWS_ACCESS_KEY_ID=$ACCESS_KEY \
+AWS_SECRET_ACCESS_KEY=$SECRET_KEY \
+aws s3 sync s3://$BUCKET/$FOLDER "$(pwd) \
+--endpoint-url $ENDPOINT \
+--no-verify-ssl \
+--delete

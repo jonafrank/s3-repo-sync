@@ -1,0 +1,18 @@
+#!/bin/bash
+source .env
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
+echo "Uploading branch $BRANCH to S3 bucket..."
+AWS_ACCESS_KEY_ID=$ACCESS_KEY \
+AWS_SECRET_ACCESS_KEY=$SECRET_KEY \
+aws s3 sync . "s3://$BUCKET/$BRANCH" \
+--endpoint-url $ENDPOINT \
+--no-verify-ssl \
+--exclude ".git/*" \
+--exclude "node_modules/*" \
+--exclude "dist/*" \
+--exclude ".angular/*" \
+--delete
+
+echo "Upload complete."
+exit 0
